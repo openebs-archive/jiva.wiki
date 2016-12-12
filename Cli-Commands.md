@@ -17,7 +17,7 @@ docker exec -it <Controller's Container ID> longhorn add-replica tcp://<Replica 
 ```
 ### List replicas
 ```
-docker exec -it <Controller's Container ID> replica ls
+docker exec -it <Controller's Container ID> longhorn replica ls
 ```
 ### Remove a replica to the controller
 ```
@@ -25,12 +25,13 @@ docker exec -it <Controller's Container ID> longhorn rm-replica tcp://<Replica I
 ```
 ### Create snapshot
 ```
-docker exec -it <Controller's Container ID> snapshot create
+docker exec -it <Controller's Container ID> longhorn snapshot create
 ```
 ### List snapshots
 ```
-docker exec -it <Controller's Container ID> snapshot ls
+docker exec -it <Controller's Container ID> longhorn snapshot ls
 ```
 ### Revert to snapshot
 ```
-docker exec -it <Controller's Container ID> snapshot revert <snapshot ID>
+docker exec -it <Controller's Container ID> longhorn snapshot revert <snapshot ID>
+```
