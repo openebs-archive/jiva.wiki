@@ -31,3 +31,6 @@ docker exec -it <Controller's Container ID> snapshot create
 ```
 docker exec -it <Controller's Container ID> snapshot ls
 ```
+### Revert to snapshot
+```
+docker exec -it <Controller's Container ID> snapshot revert <snapshot ID>
