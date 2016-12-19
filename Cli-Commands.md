@@ -1,6 +1,6 @@
 ### Start replica on host network
 ```
-docker run -d -it --network="host" -P --expose 9502-9504 -v vol1:/volume  -v /mnt/stor1:/stor1 <openebs/longhorn:ImageTag> launch replica --listen <ReplicaIp>:9502 --size <size> /stor1
+docker run -d -it --network="host" -P --expose 9502-9504 -v vol1:/volume  -v /mnt/stor1:/stor1 <openebs/longhorn:ImageTag> launch replica --frontendIP <frontendIP> --listen <ReplicaIp>:9502 --size <size> /stor1
 ```
 /mnt/stor1 -- Storage for replica
 ### Start controller on public network with one replica
