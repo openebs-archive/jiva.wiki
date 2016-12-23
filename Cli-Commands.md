@@ -11,7 +11,7 @@ docker run -d --network="host" -P --expose 3260 --expose 9502-9504 --expose 9501
 ```
 docker run -d --network="host" -P --expose 3260 --expose 9502-9504 --expose 9501 <openebs/longhorn:ImageTag> launch controller --frontend gotgt --frontendIP <frontendIP> --replica tcp://<Replica1 IP>:9502 --replica tcp://<Replica2 IP>:9502 <vol-name>
 ```
-### Add a replica from the controller
+### Add a replica from the controller (Not needed any more, replicas automatically register themselves at controller)
 ```
 docker exec -it <Controller's Container ID> longhorn add-replica tcp://<Replica IP>:9502
 ```
