@@ -5,11 +5,11 @@ docker run -d -it --network="host" -P --expose 9502-9504 -v vol1:/volume  -v /mn
 /mnt/stor1 -- Storage for replica
 ### Start controller on public network with one replica
 ```
-docker run -d --network="host" -P --expose 3260 --expose 9501 <openebs/longhorn:ImageTag> launch controller --frontend gotgt --frontendIP <frontendIP> --replica tcp://<Replica IP>:9502 <vol-name>
+docker run -d --network="host" -P --expose 3260 --expose 9502-9504 --expose 9501 <openebs/longhorn:ImageTag> launch controller --frontend gotgt --frontendIP <frontendIP> --replica tcp://<Replica IP>:9502 <vol-name>
 ```
 ### Start controller on public network with multiple replicas
 ```
-docker run -d --network="host" -P --expose 3260 --expose 9501 <openebs/longhorn:ImageTag> launch controller --frontend gotgt --frontendIP <frontendIP> --replica tcp://<Replica1 IP>:9502 --replica tcp://<Replica2 IP>:9502 <vol-name>
+docker run -d --network="host" -P --expose 3260 --expose 9502-9504 --expose 9501 <openebs/longhorn:ImageTag> launch controller --frontend gotgt --frontendIP <frontendIP> --replica tcp://<Replica1 IP>:9502 --replica tcp://<Replica2 IP>:9502 <vol-name>
 ```
 ### Add a replica from the controller
 ```
