@@ -25,7 +25,7 @@ docker exec -it <Controller's Container ID> longhorn rm-replica tcp://<Replica I
 ```
 ### Create snapshot
 ```
-docker exec -it <Controller's Container ID> longhorn snapshot create
+docker exec -it <Controller's Container ID> longhorn snapshot create <snapshot name> 
 ```
 ### List snapshots
 ```
@@ -33,5 +33,29 @@ docker exec -it <Controller's Container ID> longhorn snapshot ls
 ```
 ### Revert to snapshot
 ```
-docker exec -it <Controller's Container ID> longhorn snapshot revert <snapshot ID>
+docker exec -it <Controller's Container ID> longhorn snapshot revert <snapshot name>
+```
+### Backup a snapshot to S3
+```
+docker exec -it <Controller's Container ID> longhorn backup create <snapshot name> --dest s3://backup-bucket@us-west-2/
+```
+Keep a note of the destination URL returned while running the above command.
+### Restore a snapshot from S3
+```
+docker exec -it <Controller's Container ID> longhorn backup restore <S3 URL>
+```
+In the above command replace the '&' in S3 URL with its unicode equivalent '\u0026'
+
+For Example,
+Destination Used
+```
+s3://backup-bucket@us-west-2/demonew/
+```
+URL Returned
+```
+s3://backup-bucket@s-west-2/demonew?backup=backup-32eb9a0de5624d1a&volume=demostore
+```
+S3 URL to be used for restore
+```
+s3://backup-bucket@s-west-2/demonew?backup=backup-32eb9a0de5624d1a\u0026volume=demostore
 ```
