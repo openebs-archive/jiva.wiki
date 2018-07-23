@@ -36,6 +36,9 @@ docker exec -it <Controller's Container ID> longhorn snapshot ls
 docker exec -it <Controller's Container ID> longhorn snapshot revert <snapshot name>
 ```
 ### Backup a snapshot to S3
+All the replica containers should be updated with aws credentials for the backup and restore to work.
+
+https://docs.aws.amazon.com/cli/latest/userguide/cli-config-files.html
 ```
 docker exec -it <Controller's Container ID> longhorn backup create <snapshot name> --dest s3://backup-bucket@us-west-2/
 ```
